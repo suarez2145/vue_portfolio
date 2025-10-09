@@ -7,10 +7,11 @@
 
   --main-font: 'Sora';
   --txt-wght-heavy: 700;
-  --title-size:175px;
+  --title-size:150px;
   --subtitle-size:50px;
   --title-line-hght:.8;
   --yellow-main:#FFCB77;
+  --sub-title-line-hght:1;
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
@@ -72,6 +73,10 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+img {
+  max-inline-size: 100%;
 }
 
 .card {
