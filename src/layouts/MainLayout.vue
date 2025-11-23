@@ -59,6 +59,7 @@ const contactPanelOpen = computed(() => {
     border-bottom-right-radius: 2%;
     box-shadow: black 3px 2px;
     cursor: pointer;
+    transition: width 0.5s ease-in-out;
 }
 
 .section-stack {
@@ -69,6 +70,7 @@ const contactPanelOpen = computed(() => {
     border-bottom-right-radius: 2%;
     box-shadow: black 3px 2px;
     cursor: pointer;
+    transition: width 0.5s ease-in-out;
 }
 
 .section-contact {
@@ -81,6 +83,7 @@ const contactPanelOpen = computed(() => {
     box-shadow: black 3px 2px;
     margin-right: 2px;
     cursor: pointer;
+    transition: width 0.5s ease-in-out;
 }
 
 .is-open {
