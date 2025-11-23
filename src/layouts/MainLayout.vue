@@ -1,22 +1,45 @@
 <template>
     <div class="main-layout-wrapper">
         <div class="main-container">
-            <section class="section-about">
-                <about-card/>
+            <section class="section-about" :class="openPanelName === 'about' ? 'is-open' : '' " ref="aboutDiv">
+                <about-card :is-about-open="aboutPanelOpen"  @click="togglePanel('about')" />
             </section>
-            <section class="section-stack">
-                <h1>Another Test</h1>
+            <section class="section-stack" :class="openPanelName === 'stack' ? 'is-open' : '' " ref="stackDiv">
+                <stack-card :is-stack-open="stackPanelOpen" @click="togglePanel('stack')"/>
             </section>
-            <section class="section-contact">
-                <h1>Last Test</h1>
+            <section class="section-contact" :class="openPanelName === 'contact' ? 'is-open' : '' " ref="contactDiv">
+                <contact-card :is-contact-open="contactPanelOpen" @click="togglePanel('contact')"/>
             </section>
         </div>
     </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, computed } from 'vue'
 import AboutCard from '../components/AboutCard.vue';
+import ContactCard from '../components/ContactCard.vue';
+import StackCard from '../components/StackCard.vue';
+
+
+const openPanelName = ref('about')
+
+
+const togglePanel = (currPanel) => {
+    openPanelName.value = currPanel
+}
+
+const aboutPanelOpen = computed(() => {
+    return openPanelName.value === 'about'
+})
+
+const stackPanelOpen = computed(() => {
+    return openPanelName.value === 'stack'
+})
+
+const contactPanelOpen = computed(() => {
+    return openPanelName.value === 'contact'
+})
+
 </script>
 
 <style>
@@ -27,45 +50,42 @@ import AboutCard from '../components/AboutCard.vue';
     margin: 0;
     padding: 0;
 }
-/* .main-container {
-    width:100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-    grid-template-rows: 1fr;
-    gap:10px;
-    height:100%;
-} */
 
 .section-about {
-    z-index: 2;
+    z-index: 15;
+    min-width:0;
     background:#246EB9;
-    grid-column: 1/5;
-    grid-row:1/2;
     border-top-right-radius: 2%;
     border-bottom-right-radius: 2%;
     box-shadow: black 3px 2px;
+    cursor: pointer;
 }
 
 .section-stack {
-    z-index: 1;
+    z-index: 10;
+    min-width:0;
     background: #18A999;
-    grid-column: 2/6;
-    grid-row:1/2;
     border-top-right-radius: 2%;
     border-bottom-right-radius: 2%;
     box-shadow: black 3px 2px;
+    cursor: pointer;
 }
 
 .section-contact {
-    z-index: 0;
+    z-index: 5;
+    min-width:0;
     background: #EB8258;
     padding-right: 5px;
-    grid-column: 3/7;
-    grid-row:1/2;
     border-top-right-radius: 2%;
     border-bottom-right-radius: 1%;
     box-shadow: black 3px 2px;
     margin-right: 2px;
+    cursor: pointer;
+}
+
+.is-open {
+    width: 100% !important;
+    cursor: default;
 }
 
 @media (min-width: 576px) { 
@@ -75,11 +95,23 @@ import AboutCard from '../components/AboutCard.vue';
 @media (min-width: 900px) {
     .main-container {
         width:100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-        grid-template-rows: 1fr;
-        gap:10px;
         height:100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .section-about {
+        width: 20%;
+    }
+
+    .section-stack {
+        margin-left: -30px;
+        width: 20%;
+    }
+
+    .section-contact {
+        width: 20%;
+        margin-left: -30px;
     }
 }
 

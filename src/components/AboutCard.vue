@@ -6,15 +6,31 @@
                 <h1 class="title">Exxon <br/> Suarez</h1>
                 <h2 class="sub-title">Software Developer</h2>
             </div>
-            <div class="fam-img-wrapper">
-                <img src="/src/assets/family_pic_final_no_bg.png" height="100%" width="auto"/>
-            </div>
+            <img class="fam-pic-cont" src="/src/assets/family_pic_final_no_bg.png" height="100%" width="auto"/>
         </div>
     </div>
  </section>
 </template>
 
 <script setup>
+
+    import { defineProps, watch } from 'vue';
+    const props = defineProps({
+        isAboutOpen: {
+        type: Boolean,
+        required: true,
+    }
+    })
+
+
+
+
+    watch(() => props.isAboutOpen, (newValue) => {
+        if (newValue) {
+            console.log(newValue)
+        }
+    })
+
 
 </script>
 
@@ -41,6 +57,7 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .fam-img-wrapper {
@@ -70,6 +87,10 @@
 
 .fam-img-wrapper img {
     display: block;
+}
+
+.fam-pic-cont {
+    object-fit: contain;
 }
 
 /* large phones tablet */
