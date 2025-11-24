@@ -1,13 +1,17 @@
 <template>
     <div class="contact-cont-wrapper">
-        <div v-show="props.isContactOpen" class="open-contact-title">
-            <h1>
-                Another Test
-            </h1>
-        </div>
-        <div v-show="!props.isContactOpen" class="closed-contact-title">
-            <h1>Contact</h1>
-        </div>
+        <Transition name="fade">
+            <div v-show="props.isContactOpen" class="open-contact-title">
+                <h1>
+                    Another Test
+                </h1>
+            </div>
+        </Transition>
+        <Transition name="fade">
+            <div v-show="!props.isContactOpen" class="closed-contact-title">
+                <h1 class="contact-txt">Contact</h1>
+            </div>
+        </Transition>
     </div>
 </template>
 
@@ -34,5 +38,34 @@ import { defineProps, watch, ref } from 'vue';
 <style scoped>
 .contact-cont-wrapper {
     /* height: 100%; */
+    width: 100%;
 }
+
+.closed-contact-title {
+    writing-mode: vertical-lr;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(10px);
+    width: 100%;
+}
+
+.closed-contact-title h1 {
+    margin: 0;
+}
+
+.contact-txt {
+    font-size: 22vh;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
 </style>

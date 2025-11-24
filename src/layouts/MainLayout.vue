@@ -7,7 +7,7 @@
             <section class="section-stack" :class="openPanelName === 'stack' ? 'is-open' : '' " ref="stackDiv">
                 <stack-card :is-stack-open="stackPanelOpen" @click="togglePanel('stack')"/>
             </section>
-            <section class="section-contact" :class="openPanelName === 'contact' ? 'is-open' : '' " ref="contactDiv">
+            <section class="section-contact" :class="openPanelName === 'contact' ? 'is-open neg-marg' : '' " ref="contactDiv">
                 <contact-card :is-contact-open="contactPanelOpen" @click="togglePanel('contact')"/>
             </section>
         </div>
@@ -77,11 +77,9 @@ const contactPanelOpen = computed(() => {
     z-index: 5;
     min-width:0;
     background: #EB8258;
-    padding-right: 5px;
     border-top-right-radius: 2%;
     border-bottom-right-radius: 1%;
     box-shadow: black 3px 2px;
-    margin-right: 2px;
     cursor: pointer;
     transition: width 0.5s ease-in-out;
 }
@@ -89,6 +87,10 @@ const contactPanelOpen = computed(() => {
 .is-open {
     width: 100% !important;
     cursor: default;
+}
+
+.neg-marg {
+    margin-left: -30px;
 }
 
 @media (min-width: 576px) { 
@@ -101,6 +103,7 @@ const contactPanelOpen = computed(() => {
         height:100%;
         display: flex;
         flex-direction: row;
+        overflow: hidden;
     }
 
     .section-about {
@@ -108,12 +111,17 @@ const contactPanelOpen = computed(() => {
     }
 
     .section-stack {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         margin-left: -30px;
         width: 20%;
     }
 
     .section-contact {
         width: 20%;
+        display: flex;
+        align-items: center;
         margin-left: -30px;
     }
 }
