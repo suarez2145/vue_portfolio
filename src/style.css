@@ -1,7 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@100..800&display=swap');
+
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Sora';
   line-height: 1.5;
-  font-weight: 400;
+
+  --main-font: 'Sora';
+  --txt-wght-heavy: 700;
+  --title-size:150px;
+  --subtitle-size:50px;
+  --title-line-hght:.8;
+  --yellow-main:#FFCB77;
+  --sub-title-line-hght:1;
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
@@ -12,6 +22,10 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+
+
+
 
 /* * {
   outline: 1px solid red !important;
@@ -35,6 +49,11 @@ html,body {
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
+  font-family: var(--main-font);
+}
+
+h2 {
+  font-family: var(--main-font);
 }
 
 button {
@@ -54,6 +73,10 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+img {
+  max-inline-size: 100%;
 }
 
 .card {
