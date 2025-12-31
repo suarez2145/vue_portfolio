@@ -94,6 +94,40 @@
 }
 
 /* large phones tablet */
+/* Mobile + Tablet: ensure about titles fit when open and center subtitle */
+@media (max-width: 899px) {
+    .txt-img-wrapper {
+        height: 100%;
+    }
+    .description-cont {
+        /* reduce horizontal padding so the title can stretch wider */
+        padding: 6px 6px;
+        text-align: center; /* center title and subtitle */
+    }
+    .title {
+        /* scale down on small screens so it fits within the about-container */
+        font-size: 9vh;
+        line-height: 0.95;
+    }
+    .sub-title {
+        /* keep it clearly smaller than the title on mobile */
+        font-size: 4.8vh;
+        padding-left: 0; /* remove left indent on mobile */
+        text-align: center; /* explicitly center the subtitle */
+        line-height: 1.05;
+    }
+    /* make the image a bit smaller on mobile */
+    .fam-pic-cont {
+        height: 35vh; /* reduce visual footprint under the title */
+        max-height: 35vh;
+        width: auto;
+        display: block;
+        margin: 8px auto 0;
+        object-fit: contain;
+    }
+}
+
+/* large phones tablet */
 @media (min-width: 576px) { 
 
 }
